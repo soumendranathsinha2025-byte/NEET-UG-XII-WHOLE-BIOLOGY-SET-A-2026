@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Soumendra Sir' s Biology Classes-8910587106 | NEET CBT Exam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    input, textarea { user-select: text !important; -webkit-user-select: text !important; }
+    body { font-family: 'Inter', sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; overflow-x: hidden; }
+    .watermark-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 9990; overflow: hidden;
+      opacity: 0.085; display: flex; flex-wrap: wrap; justify-content: space-around; align-content: space-around;
+    }
+    .watermark-text {
+      transform: rotate(-28deg); font-size: 13px; font-weight: 700; color: #0f172a;
+      white-space: nowrap; padding: 36px 24px; letter-spacing: 0.5px;
+    }
+    .blur-lock { filter: blur(18px) grayscale(60%); transition: filter 0.15s ease; }
+    .palette-btn {
+      width: 36px; height: 36px; border-radius: 50%; font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; transition: transform 0.12s, box-shadow 0.12s;
+      border: 2px solid transparent; cursor: pointer;
+    }
+    .palette-btn:hover { transform: scale(1.08); }
+    .palette-btn.current { box-shadow: 0 0 0 3px #1d4ed8; transform: scale(1.08); }
+    .st-not-visited { background: #cbd5e1; color: #334155; }
+    .st-not-answered { background: #ef4444; color: #ffffff; }
+    .st-answered { background: #16a34a; color: #ffffff; }
+    .st-review { background: #7c3aed; color: #ffffff; }
+    .st-review-answered { background: linear-gradient(135deg, #7c3aed 55%, #16a34a 55%); color: #ffffff; }
+    .option-card { transition: all 0.15s ease; border: 2px solid #e2e8f0; }
+    .option-card:hover { border-color: #60a5fa; background: #eff6ff; }
+    .option-card.selected { border-color: #2563eb; background: #dbeafe; box-shadow: 0 2px 8px rgba(37,99,235,0.18); }
+    @media print { body { display: none !important; } }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+
+<!-- Dynamic Anti-Capture Watermark Layer -->
+<div id="watermark" class="watermark-layer hidden"></div>
+
+<!-- Fullscreen / Focus Loss Overlay -->
+<div id="securityOverlay" class="fixed inset-0 bg-slate-900/95 z-[9998] hidden flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl border-t-4 border-red-600">
+    <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-2xl font-bold">!</div>
+    <h2 class="text-xl font-extrabold text-slate-900" id="secOverlayTitle">Security Warning</h2>
+    <p class="text-sm text-slate-600 mt-2" id="secOverlayMsg">Tab switching or exiting fullscreen is prohibited during this CBT exam.</p>
+    <p class="text-xs font-bold text-red-600 mt-3" id="secWarnCount">Warnings: 0 / 5</p>
+    <button onclick="resumeFullscreen()" class="mt-5 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow transition">Return to Exam (Fullscreen)</button>
+  </div>
+</div>
+
+<!-- Custom Modal Toast (No native alert/confirm) -->
+<div id="modalBox" class="fixed inset-0 bg-slate-900/60 z-[9999] hidden flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+    <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900"></h3>
+    <p id="modalMsg" class="text-sm text-slate-600 mt-2"></p>
+    <div id="modalActions" class="mt-5 flex justify-end gap-3"></div>
+  </div>
+</div>
+
+<div id="appRoot">
+  <!-- ==================== SCREEN 1: START / VERIFICATION ==================== -->
+  <section id="startScreen" class="min-h-screen flex items-center justify-center p-3 sm:p-6 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
+    <div class="max-w-4xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+      <!-- Header Banner -->
+      <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 text-white px-5 py-6 sm:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-block bg-amber-400 text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full tracking-wide uppercase">Official CBT Mock Portal</span>
+          <span class="text-xs font-semibold bg-white/15 px-3 py-1 rounded-full">Secure Proctored Mode</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight">Soumendra Sir' s Biology Classes-8910587106</h1>
+        <p class="text-blue-100 font-semibold text-sm sm:text-base mt-1">Topic: <span class="text-white underline decoration-amber-400">NEET FULL BIOLOGY XII EXAM SERIES SET A</span></p>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-6 p-5 sm:p-8">
+        <!-- Exam Rules & Info -->
+        <div class="md:col-span-6 space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-center">
+              <div class="text-xs font-bold text-blue-700 uppercase">Total Questions</div>
+              <div class="text-2xl font-extrabold text-slate-900">90</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
+              <div class="text-xs font-bold text-emerald-700 uppercase">Total Marks</div>
+              <div class="text-2xl font-extrabold text-slate-900">360</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
+              <div class="text-xs font-bold text-amber-700 uppercase">Time Limit</div>
+              <div class="text-2xl font-extrabold text-slate-900">60 Min</div>
+            </div>
+            <div class="bg-purple-50 border border-purple-200 rounded-xl p-3 text-center">
+              <div class="text-xs font-bold text-purple-700 uppercase">Marking Scheme</div>
+              <div class="text-xl font-extrabold text-slate-900">+4 / -1</div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <h2 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide mb-2">Syllabus & Pattern</h2>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4">
+              <li><b>Unit 6:</b> Reproduction (Plants, Human, Reproductive Health)</li>
+              <li><b>Unit 7:</b> Genetics & Evolution (Heredity, Molecular Basis, Evolution)</li>
+              <li><b>Unit 8:</b> Biology & Human Welfare (Health, Disease, Immunology)</li>
+              <li><b>Mix:</b> 20 Statement, 20 Assertion-Reason, 20 Case Study, 20 Critical Thinking, 10 Diagram-Based (Inline SVG).</li>
+            </ul>
+          </div>
+
+          <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+            <h2 class="text-sm font-extrabold text-red-800 uppercase tracking-wide mb-2">Strict Exam Rules</h2>
+            <ul class="text-xs text-red-900 space-y-1 list-disc pl-4">
+              <li>Question sequence is <b>uniquely shuffled</b> for every attempt.</li>
+              <li><b>Fullscreen mode</b> is enforced throughout the 1-hour exam.</li>
+              <li><b>Tab switching</b> or minimizing triggers security warnings.</li>
+              <li>Right-click, Copy/Paste, PrintScreen, and DevTools are blocked.</li>
+              <li>A dynamic floating watermark discourages screen photography.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Candidate Verification Form -->
+        <div class="md:col-span-6 flex flex-col justify-between bg-slate-50 border border-slate-200 rounded-2xl p-5">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 mb-1">Candidate Verification</h2>
+            <p class="text-xs text-slate-500 mb-4">Complete all checks below to unlock your shuffled CBT paper.</p>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Candidate Full Name <span class="text-red-500">*</span></label>
+                <input id="candName" type="text" placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm font-medium bg-white" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Exam Password (Today's Date: DDMMYYYY) <span class="text-red-500">*</span></label>
+                <input id="examPass" type="password" placeholder="e.g. 26122026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm font-medium bg-white tracking-widest" />
+                <p class="text-[11px] text-slate-500 mt-1">Must match today's date in <b>DDMMYYYY</b> format.</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Security CAPTCHA <span class="text-red-500">*</span></label>
+                <div class="flex items-center gap-2">
+                  <canvas id="captchaCanvas" width="170" height="46" class="rounded-lg border border-slate-300 bg-white shadow-inner"></canvas>
+                  <button type="button" onclick="generateCaptcha()" class="px-3 py-2.5 bg-slate-200 hover:bg-slate-300 rounded-lg text-xs font-bold text-slate-800 transition" title="Refresh CAPTCHA">&#8635; Refresh</button>
+                </div>
+                <input id="captchaInput" type="text" placeholder="Enter CAPTCHA code (case-sensitive)" class="w-full mt-2 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm font-medium bg-white tracking-wider" />
+              </div>
+            </div>
+            <p id="startError" class="text-xs font-bold text-red-600 mt-3 min-h-[18px]"></p>
+          </div>
+
+          <button onclick="startExam()" class="mt-4 w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold py-3.5 rounded-xl shadow-lg hover:shadow-xl transition text-sm sm:text-base tracking-wide">
+            START CBT EXAM (FULLSCREEN)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: CBT EXAM INTERFACE ==================== -->
+  <section id="examScreen" class="hidden min-h-screen flex flex-col bg-slate-100">
+    <!-- Top CBT Bar -->
+    <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="text-sm sm:text-base font-extrabold truncate">Soumendra Sir' s Biology Classes-8910587106</div>
+        <div class="text-[11px] sm:text-xs text-amber-300 font-semibold truncate">NEET FULL BIOLOGY XII EXAM SERIES SET A &bull; <span id="hdrCandName" class="text-white"></span></div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 flex items-center gap-2">
+          <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold hidden sm:inline">Time Left</span>
+          <span id="timerDisplay" class="font-mono text-base sm:text-lg font-extrabold text-amber-400">60:00</span>
+        </div>
+        <button onclick="requestFS()" class="hidden sm:inline-flex bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-lg transition">Fullscreen</button>
+        <button onclick="confirmSubmit()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold px-3 sm:px-4 py-2 rounded-lg shadow transition">Submit Exam</button>
+      </div>
+    </header>
+
+    <!-- Main CBT Grid -->
+    <div class="flex-1 grid lg:grid-cols-12 gap-3 p-2.5 sm:p-4 max-w-[1440px] w-full mx-auto">
+      <!-- Left: Question Panel -->
+      <main class="lg:col-span-8 xl:col-span-9 flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Question Meta Header -->
+        <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="qNumberBadge" class="bg-blue-700 text-white text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full">Question 1 of 90</span>
+            <span id="qCatBadge" class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-full">Statement Based</span>
+            <span id="qUnitBadge" class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">Unit 6</span>
+          </div>
+          <div class="text-xs font-bold text-slate-600">
+            <span class="text-emerald-700">+4 Correct</span> | <span class="text-red-600">-1 Wrong</span>
+          </div>
+        </div>
+
+        <!-- Question Body -->
+        <div class="flex-1 p-4 sm:p-6 overflow-y-auto">
+          <div id="qText" class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed mb-4"></div>
+          <div id="qDiagram" class="mb-5 hidden flex justify-center bg-slate-50 border border-slate-200 rounded-xl p-3"></div>
+          <div id="optionsContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="bg-slate-50 border-t border-slate-200 px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="prevQuestion()" class="px-3 sm:px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold rounded-xl transition">&larr; Previous</button>
+            <button onclick="clearResponse()" class="px-3 sm:px-4 py-2.5 bg-white border border-slate-300 hover:bg-red-50 hover:text-red-700 hover:border-red-300 text-slate-700 text-xs sm:text-sm font-bold rounded-xl transition">Clear Response</button>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="markReviewNext()" class="px-3 sm:px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition">Mark for Review &amp; Next</button>
+            <button onclick="saveAndNext()" class="px-4 sm:px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold rounded-xl shadow transition">Save &amp; Next &rarr;</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right: Colorful CBT Question Palette -->
+      <aside class="lg:col-span-4 xl:col-span-3 flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-800 text-white px-4 py-2.5 flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider">Question Palette</span>
+          <span id="warnBadge" class="text-[11px] bg-amber-500 text-slate-900 font-bold px-2 py-0.5 rounded-full">Warns: 0</span>
+        </div>
+
+        <!-- Legend / Counts -->
+        <div class="grid grid-cols-2 gap-2 p-3 border-b border-slate-200 bg-slate-50 text-xs font-semibold">
+          <div class="flex items-center gap-2"><span id="cntAns" class="palette-btn st-answered !w-7 !h-7 !text-[11px]">0</span><span>Answered</span></div>
+          <div class="flex items-center gap-2"><span id="cntNotAns" class="palette-btn st-not-answered !w-7 !h-7 !text-[11px]">0</span><span>Not Answered</span></div>
+          <div class="flex items-center gap-2"><span id="cntRev" class="palette-btn st-review !w-7 !h-7 !text-[11px]">0</span><span>Review</span></div>
+          <div class="flex items-center gap-2"><span id="cntNotVis" class="palette-btn st-not-visited !w-7 !h-7 !text-[11px]">90</span><span>Not Visited</span></div>
+        </div>
+
+        <!-- 1–90 Dots Grid -->
+        <div id="paletteGrid" class="p-3 grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 xl:grid-cols-6 gap-2 max-h-[360px] lg:max-h-[480px] overflow-y-auto justify-items-center"></div>
+
+        <div class="p-3 border-t border-slate-200 bg-slate-50 mt-auto">
+          <button onclick="confirmSubmit()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl shadow transition text-sm">Final Submit Exam</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 3: RESULT & FEEDBACK REPORT ==================== -->
+  <section id="resultScreen" class="hidden min-h-screen bg-slate-100 py-6 px-3 sm:px-6">
+    <div class="max-w-5xl mx-auto space-y-6">
+      <!-- Top Result Banner -->
+      <div class="bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 text-white rounded-2xl p-6 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="bg-amber-400 text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full uppercase">Official CBT Report Card</span>
+            <h1 class="text-xl sm:text-2xl font-extrabold mt-2">Soumendra Sir' s Biology Classes-8910587106</h1>
+            <p class="text-blue-200 text-sm font-medium">NEET FULL BIOLOGY XII EXAM SERIES SET A &bull; Candidate: <span id="resName" class="text-white font-bold"></span></p>
+          </div>
+          <div class="bg-white/10 border border-white/20 rounded-2xl px-6 py-3 text-center">
+            <div class="text-xs uppercase font-bold text-blue-200">Total Score</div>
+            <div id="resScore" class="text-3xl sm:text-4xl font-extrabold text-amber-300">0 / 360</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-center">
+          <div class="text-xs font-bold text-emerald-700 uppercase">Correct (+4)</div>
+          <div id="resCorrect" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-center">
+          <div class="text-xs font-bold text-red-600 uppercase">Incorrect (-1)</div>
+          <div id="resWrong" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-center">
+          <div class="text-xs font-bold text-slate-500 uppercase">Unattempted</div>
+          <div id="resUnatt" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-center">
+          <div class="text-xs font-bold text-blue-700 uppercase">Accuracy</div>
+          <div id="resAcc" class="text-2xl font-extrabold text-slate-900 mt-1">0%</div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-center">
+          <div class="text-xs font-bold text-purple-700 uppercase">Time Taken</div>
+          <div id="resTime" class="text-2xl font-extrabold text-slate-900 mt-1">00:00</div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm text-center">
+          <div class="text-xs font-bold text-amber-700 uppercase">Tab Warns</div>
+          <div id="resWarns" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Non-Editable Image Scorecard & WhatsApp Send -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Verified Image Scorecard (Tamper-Proof)</h2>
+            <p class="text-xs text-slate-500">Download your non-editable PNG/JPG scorecard and attach it on WhatsApp to <b>8910587106</b>.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="downloadScorecard('png')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition">&#11015; Download PNG</button>
+            <button onclick="downloadScorecard('jpeg')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition">&#11015; Download JPG</button>
+            <a href="https://wa.me/918910587106" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow transition inline-flex items-center gap-1.5">Send on WhatsApp (8910587106)</a>
+          </div>
+        </div>
+        <div class="flex justify-center bg-slate-100 rounded-xl p-3 overflow-x-auto">
+          <canvas id="scorecardCanvas" width="760" height="440" class="rounded-lg shadow-md max-w-full h-auto"></canvas>
+        </div>
+      </div>
+
+      <!-- Graphical Charts -->
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-extrabold text-slate-900 uppercase mb-3">Unit-Wise Performance (%)</h3>
+          <canvas id="unitChart" width="460" height="240" class="w-full h-auto"></canvas>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-extrabold text-slate-900 uppercase mb-3">Category-Wise Performance (%)</h3>
+          <canvas id="catChart" width="460" height="240" class="w-full h-auto"></canvas>
+        </div>
+      </div>
+
+      <!-- Weak Areas Analysis -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5">
+        <h3 class="text-base font-extrabold text-amber-900 mb-2">Focus &amp; Weak Areas Analysis</h3>
+        <div id="weakAreasBox" class="text-sm text-amber-950 space-y-1.5"></div>
+      </div>
+
+      <!-- Full 90 Answer Key & Explanations -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-lg font-extrabold text-slate-900">Complete Answer Key &amp; Detailed Explanations (90 Questions)</h3>
+          <div class="flex gap-2">
+            <button onclick="filterReview('all')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300">All</button>
+            <button onclick="filterReview('wrong')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-red-100 text-red-700 hover:bg-red-200">Incorrect</button>
+            <button onclick="filterReview('correct')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200">Correct</button>
+          </div>
+        </div>
+        <div id="answerKeyList" class="space-y-4"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ==================== INLINE SVG DIAGRAMS (10 UNIQUE) ====================
+const SVGs = {
+  ovule: `<svg viewBox="0 0 320 190" class="w-full max-w-sm h-auto" xmlns="http://www.w3.org/2000/svg">
+    <rect width="320" height="190" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <path d="M90 155 L90 75 Q90 30 165 30 Q240 30 240 95 Q240 155 165 155 L115 155" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+    <ellipse cx="165" cy="95" rx="46" ry="32" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+    <circle cx="165" cy="76" r="5" fill="#dc2626"/><circle cx="152" cy="78" r="4" fill="#ef4444"/><circle cx="178" cy="78" r="4" fill="#ef4444"/>
+    <circle cx="165" cy="95" r="6" fill="#7c3aed"/>
+    <circle cx="152" cy="113" r="4" fill="#16a34a"/><circle cx="165" cy="116" r="4" fill="#16a34a"/><circle cx="178" cy="113" r="4" fill="#16a34a"/>
+    <line x1="65" y1="60" x2="108" y2="60" stroke="#334155"/><text x="14" y="64" font-size="11" font-weight="bold">Funicle (A)</text>
+    <line x1="210" y1="45" x2="265" y2="45" stroke="#334155"/><text x="268" y="49" font-size="11" font-weight="bold">Chalaza (B)</text>
+    <line x1="171" y1="95" x2="260" y2="95" stroke="#334155"/><text x="263" y="99" font-size="11" font-weight="bold">Polar (C)</text>
+    <line x1="115" y1="155" x2="115" y2="175" stroke="#334155"/><text x="72" y="183" font-size="11" font-weight="bold">Micropyle (D)</text>
+  </svg>`,
+  embryo: `<svg viewBox="0 0 320 180" class="w-full max-w-sm h-auto" xmlns="http://www.w3.org/2000/svg">
+    <rect width="320" height="180" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <path d="M160 110 C120 80 85 45 105 30 C125 18 150 55 160 85 C170 55 195 18 215 30 C235 45 200 80 160 110 Z" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+    <rect x="150" y="108" width="20" height="38" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="2"/>
+    <line x1="160" y1="146" x2="160" y2="162" stroke="#1e293b" stroke-width="2"/>
+    <text x="160" y="174" font-size="11" text-anchor="middle" font-weight="bold">Root Cap / Radicle (D)</text>
+    <text x="48" y="42" font-size="11" font-weight="bold">Cotyledons (A)</text>
+    <text x="225" y="90" font-size="11" font-weight="bold">Plumule (B)</text>
+    <text x="200" y="132" font-size="11" font-weight="bold">Hypocotyl (C)</text>
+  </svg>`,
+  sperm: `<svg viewBox="0 0 360 150" class="w-full max-w-md h-auto" xmlns="http://www.w3.org/2000/svg">
+    <rect width="360" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <path d="M55 75 Q75 48 110 56 Q128 60 130 75 Q128 90 110 94 Q75 102 55 75 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+    <path d="M55 75 Q68 55 82 58 L82 92 Q68 95 55 75 Z" fill="#93c5fd"/>
+    <ellipse cx="104" cy="75" rx="16" ry="11" fill="#1e40af"/>
+    <rect x="130" y="65" width="75" height="20" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+    <path d="M138 67 Q148 83 158 67 T178 67 T198 67" fill="none" stroke="#b45309" stroke-width="2"/>
+    <path d="M205 75 Q245 60 275 75 T340 75" fill="none" stroke="#0f172a" stroke-width="3"/>
+    <text x="42" y="34" font-size="11" font-weight="bold">Acrosome (A)</text><line x1="68" y1="38" x2="68" y2="62" stroke="#334155"/>
+    <text x="102" y="122" font-size="11" font-weight="bold">Nucleus (B)</text><line x1="106" y1="88" x2="106" y2="110" stroke="#334155"/>
+    <text x="140" y="34" font-size="11" font-weight="bold">Mitochondria (C)</text><line x1="168" y1="38" x2="168" y2="64" stroke="#334155"/>
+    <text x="272" y="122" font-size="11" font-weight="bold">Tail (D)</text><line x1="280" y1="78" x2="280" y2="110" stroke="#334155"/>
+  </svg>`,
+  menstrual: `<svg viewBox="0 0 360 180" class="w-full max-w-md h-auto" xmlns="http://www.w3.org/2000/svg">
+    <rect width="360" height="180" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <line x1="40" y1="145" x2="340" y2="145" stroke="#334155" stroke-width="2"/>
+    <line x1="40" y1="20" x2="40" y2="145" stroke="#334155" stroke-width="2"/>
+    <path d="M40 120 Q120 110 165 110 Q180 25 190 25 Q200 110 215 115 Q280 125 335 125" fill="none" stroke="#dc2626" stroke-width="3"/>
+    <path d="M40 110 Q110 120 175 115 Q185 75 195 110 Q260 128 335 118" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5,3"/>
+    <text x="180" y="164" font-size="11" text-anchor="middle" font-weight="bold">Day 1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Day 14 (Peak X) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Day 28</text>
+    <text x="200" y="34" font-size="11" fill="#dc2626" font-weight="bold">LH Surge (X)</text>
+    <text x="220" y="96" font-size="11" fill="#2563eb" font-weight="bold">FSH</text>
+  </svg>`,
+  repfork: `<svg viewBox="0 0 360 160" class="w-full max-w-md h-auto" xmlns="http://www.w3.org/2000/svg">
+    <rect width="360" height="160" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <path d="M40 80 L140 80 Q180 80 220 35 L330 35" fill="none" stroke="#1e293b" stroke-width="3"/>
+    <path d="M140 80 Q180 80 220 125 L330 125" fill="none" stroke="#1e293b" stroke-width="3"/>
+    <path d="M320 45 L195 45" fill="none" stroke="#16a34a" stroke-width="3.5" marker-end="url(#arr)"/>
+    <line x1="200" y1="115" x2="232" y2="115" stroke="#dc2626" stroke-width="3.5"/>
+    <line x1="242" y1="115" x2="274" y2="115" stroke="#dc2626" stroke-width="3.5"/>
+    <line x1="284" y1="115" x2="316" y2="115" stroke="#dc2626" stroke-width="3.5"/>
+    <text x="44" y="68" font-size="11" font-weight="bold">3' &#8594; 5' Parental</text>
+    <text x="210" y="25" font-size="11" fill="#16a34a" font-weight="bold">Continuous Strand (A)</text>
+    <text x="200" y="146" font-size="11" fill="#dc2626" font-weight="bold">Okazaki Fragments (B)</text>
+  </svg>`,
+  lacoperon: `<svg viewBox="0 0 380 120" class="w-full max-w-md h-auto" xmlns="http://www.w3.org/2000/svg">
+    <rect width="380" height="120" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <line x1="20" y1="62" x2="360" y2="62" stroke="#334155" stroke-width="3"/>
+    <rect x="30" y="46" width="44" height="32" rx="4" fill="#fde047" stroke="#a16207" stroke-width="1.5"/><text x="52" y="67" font-size="12" text-anchor="middle" font-weight="bold">p</text>
+    <rect x="82" y="46" width="40" height="32" rx="4" fill="#fca5a5" stroke="#991b1b" stroke-width="1.5"/><text x="102" y="67" font-size="12" text-anchor="middle" font-weight="bold">i</text>
+    <rect x="130" y="46" width="40" height="32" rx="4" fill="#fde047" stroke="#a16207" stroke-width="1.5"/><text x="150" y="67" font-size="12" text-anchor="middle" font-weight="bold">p</text>
+    <rect x="176" y="46" width="40" height="32" rx="4" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1.5"/><text x="196" y="67" font-size="12" text-anchor="middle" font-weight="bold">o</text>
+    <rect x="224" y="46" width="42" height="32" rx="4" fill="#86efac" stroke="#166534" stroke-width="1.5"/><text x="245" y="67" font-size="12" text-anchor="middle" font-weight="bold">z</text>
+    <rect x="270" y="46" width="42" height="32" rx="4" fill="#93c5fd" stroke="#1e40af" stroke-width="1.5"/><text x="291" y="67" font-size="12" text-anchor="middle" font-weight="bold">y</text>
+    <rect x="316" y="46" width="42" height="32" rx="4" fill="#fdba74" stroke="#9a3412" stroke-width="1.5"/><text x="337" y="67" font-size="12" text-anchor="middle" font-weight="bold">a</text>
+    <text x="102" y="98" font-size="10" text-anchor="middle" font-weight="bold">Repressor</text>
+    <text x="196" y="98" font-size="10" text-anchor="middle" font-weight="bold">Operator</text>
+    <text x="291" y="98" font-size="10" text-anchor="middle" font-weight="bold">Structural Genes (z, y, a)</text>
+  </svg>`,
+  miller: `<svg viewBox="0 0 340 165" class="w-full max-w-sm h-auto" xmlns="http://www.w3.org/2000/svg">
+    <rect width="340" height="165" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <circle cx="95" cy="70" r="42" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+    <path d="M75 62 L90 70 L82 82 L102 76" fill="none" stroke="#eab308" stroke-width="3"/>
+    <text x="95" y="130" font-size="10" text-anchor="middle" font-weight="bold">CH&#8324;, NH&#8323;, H&#8322;, H&#8322;O</text>
+    <text x="95" y="144" font-size="10" text-anchor="middle" fill="#b45309" font-weight="bold">800&#176;C Spark</text>
+    <rect x="175" y="60" width="90" height="20" rx="5" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+    <text x="220" y="74" font-size="10" text-anchor="middle" font-weight="bold">Condenser</text>
+    <path d="M137 70 L175 70 M265 70 L295 70 L295 118 L245 118" fill="none" stroke="#334155" stroke-width="2.5"/>
+    <rect x="215" y="110" width="50" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="240" y="130" font-size="10" text-anchor="middle" font-weight="bold">Amino Acids</text>
+  </svg>`,
+  antibody: `<svg viewBox="0 0 300 185" class="w-full max-w-xs h-auto" xmlns="http://www.w3.org/2000/svg">
+    <rect width="300" height="185" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <path d="M135 160 L135 90 L85 30 M165 160 L165 90 L215 30" fill="none" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round"/>
+    <path d="M60 48 L95 90 M240 48 L205 90" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+    <line x1="138" y1="108" x2="162" y2="108" stroke="#dc2626" stroke-width="3"/>
+    <line x1="138" y1="120" x2="162" y2="120" stroke="#dc2626" stroke-width="3"/>
+    <text x="150" y="20" font-size="11" text-anchor="middle" font-weight="bold">Antigen Binding Site (Fab)</text>
+    <text x="38" y="88" font-size="10" font-weight="bold" fill="#16a34a">Light (L)</text>
+    <text x="180" y="148" font-size="10" font-weight="bold" fill="#1d4ed8">Heavy (H)</text>
+  </svg>`,
+  hiv: `<svg viewBox="0 0 360 135" class="w-full max-w-md h-auto" xmlns="http://www.w3.org/2000/svg">
+    <rect width="360" height="135" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <circle cx="55" cy="65" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="55" y="69" font-size="11" text-anchor="middle" font-weight="bold">HIV RNA</text>
+    <line x1="80" y1="65" x2="125" y2="65" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="128" y="42" width="90" height="46" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+    <text x="173" y="62" font-size="10" text-anchor="middle" font-weight="bold">Reverse</text>
+    <text x="173" y="76" font-size="10" text-anchor="middle" font-weight="bold">Transcriptase</text>
+    <line x1="218" y1="65" x2="262" y2="65" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="265" y="42" width="76" height="46" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="303" y="69" font-size="11" text-anchor="middle" font-weight="bold">Viral DNA</text>
+    <text x="180" y="118" font-size="11" text-anchor="middle" font-weight="bold" fill="#475569">Integrates into Host T-Helper Cell Genome</text>
+  </svg>`,
+  natselect: `<svg viewBox="0 0 360 165" class="w-full max-w-md h-auto" xmlns="http://www.w3.org/2000/svg">
+    <rect width="360" height="165" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <line x1="25" y1="138" x2="335" y2="138" stroke="#334155" stroke-width="2"/>
+    <path d="M35 136 Q95 136 135 70 Q180 15 225 70 Q265 136 325 136" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="5,4"/>
+    <path d="M40 136 Q125 136 155 45 Q180 8 205 45 Q235 136 320 136" fill="none" stroke="#16a34a" stroke-width="3"/>
+    <text x="180" y="156" font-size="11" text-anchor="middle" font-weight="bold">Mean Character Value (Stabilising Selection)</text>
+    <text x="180" y="34" font-size="10" text-anchor="middle" fill="#16a34a" font-weight="bold">Peak gets higher &amp; narrower</text>
+  </svg>`
+};
+
+// ==================== 90 UNIQUE BIOLOGY QUESTIONS ====================
+const QUESTIONS_BANK = [
+  // --- 20 STATEMENT BASED (Unit 6, 7, 8) ---
+  { unit:"Unit 6", cat:"Statement Based", q:"<b>Statement I:</b> Cleistogamous flowers are invariably autogamous.<br><b>Statement II:</b> Cleistogamous flowers produce assured seed-set even in the absence of pollinators.", opts:["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"], ans:0, exp:"Cleistogamous flowers never open, so pollen lands on the stigma of the same flower (autogamy), assuring seed-set." },
+  { unit:"Unit 6", cat:"Statement Based", q:"<b>Statement I:</b> The generative cell is small and floats in the cytoplasm of the vegetative cell.<br><b>Statement II:</b> Sporopollenin is degraded by strong acids and high temperatures.", opts:["Both Statement I and II are correct","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct","Both Statement I and II are incorrect"], ans:1, exp:"Sporopollenin is one of the most resistant organic materials known; no enzyme, acid, or alkali can degrade it." },
+  { unit:"Unit 6", cat:"Statement Based", q:"<b>Statement I:</b> Perisperm is the residual, persistent nucellus seen in black pepper and beet.<br><b>Statement II:</b> Endosperm is completely consumed during embryo development in castor and coconut.", opts:["Both Statement I and II are correct","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct","Both Statement I and II are incorrect"], ans:1, exp:"Castor and coconut are albuminous (endospermic) seeds; endosperm persists in them." },
+  { unit:"Unit 6", cat:"Statement Based", q:"<b>Statement I:</b> Leydig cells secrete testicular hormones called androgens.<br><b>Statement II:</b> Sertoli cells provide nutrition to the germ cells.", opts:["Both Statement I and II are correct","Both Statement I and II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"], ans:0, exp:"Both statements accurately describe Leydig (interstitial) cells and Sertoli (nurse) cells." },
+  { unit:"Unit 6", cat:"Statement Based", q:"<b>Statement I:</b> Oogenesis is initiated during the embryonic development stage.<br><b>Statement II:</b> A large number of primary follicles degenerate from birth to puberty (follicular atresia).", opts:["Both Statement I and II are correct","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct","Both Statement I and II are incorrect"], ans:0, exp:"Both statements are NCERT facts about human oogenesis." },
+  { unit:"Unit 6", cat:"Statement Based", q:"<b>Statement I:</b> The corpus luteum secretes large amounts of progesterone.<br><b>Statement II:</b> Progesterone is essential for maintenance of the endometrium.", opts:["Both Statement I and II are correct","Both Statement I and II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"], ans:0, exp:"Progesterone maintains the secretory endometrium required for implantation and pregnancy." },
+  { unit:"Unit 6", cat:"Statement Based", q:"<b>Statement I:</b> Copper-releasing IUDs (CuT, Cu7, Multiload 375) increase sperm motility.<br><b>Statement II:</b> Hormone-releasing IUDs (Progestasert, LNG-20) make the uterus unsuitable for implantation.", opts:["Both Statement I and II are correct","Statement I is incorrect but Statement II is correct","Statement I is correct but Statement II is incorrect","Both Statement I and II are incorrect"], ans:1, exp:"Copper ions suppress sperm motility and fertilising capacity, not increase it." },
+  { unit:"Unit 7", cat:"Statement Based", q:"<b>Statement I:</b> In ABO blood grouping, I<sup>A</sup> and I<sup>B</sup> show co-dominance with each other.<br><b>Statement II:</b> There are 3 alleles and 6 possible genotypes for the human ABO blood group.", opts:["Both Statement I and II are correct","Both Statement I and II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"], ans:0, exp:"I<sup>A</sup> and I<sup>B</sup> are co-dominant; 3 alleles (I<sup>A</sup>, I<sup>B</sup>, i) produce 6 genotypes and 4 phenotypes." },
+  { unit:"Unit 7", cat:"Statement Based", q:"<b>Statement I:</b> In birds, the sex of the offspring is determined by the sperm.<br><b>Statement II:</b> Female birds are heterogametic (ZW) while males are homogametic (ZZ).", opts:["Both Statement I and II are correct","Statement I is incorrect but Statement II is correct","Statement I is correct but Statement II is incorrect","Both Statement I and II are incorrect"], ans:1, exp:"In birds (ZW-ZZ), females produce two types of eggs (Z and W), so the egg determines the sex." },
+  { unit:"Unit 7", cat:"Statement Based", q:"<b>Statement I:</b> Phenylketonuria is an autosomal recessive inborn error of metabolism.<br><b>Statement II:</b> Affected individuals lack the enzyme that converts phenylalanine into tyrosine.", opts:["Both Statement I and II are correct","Both Statement I and II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"], ans:0, exp:"Accumulation of phenylpyruvic acid leads to mental retardation." },
+  { unit:"Unit 7", cat:"Statement Based", q:"<b>Statement I:</b> Histones are rich in basic amino acid residues lysines and arginines.<br><b>Statement II:</b> DNA is positively charged and wraps around the negatively charged histone octamer.", opts:["Both Statement I and II are correct","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct","Both Statement I and II are incorrect"], ans:1, exp:"DNA is negatively charged (phosphate groups) and histones are positively charged." },
+  { unit:"Unit 7", cat:"Statement Based", q:"<b>Statement I:</b> AUG has dual functions: it codes for Methionine and acts as the initiator codon.<br><b>Statement II:</b> UAA, UAG, and UGA are stop (terminator) codons.", opts:["Both Statement I and II are correct","Both Statement I and II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"], ans:0, exp:"Both statements are core features of the universal genetic code." },
+  { unit:"Unit 7", cat:"Statement Based", q:"<b>Statement I:</b> The Human Genome Project revealed that less than 2% of the genome codes for proteins.<br><b>Statement II:</b> Chromosome 1 has the fewest genes and the Y chromosome has the most.", opts:["Both Statement I and II are correct","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct","Both Statement I and II are incorrect"], ans:1, exp:"Chromosome 1 has the most genes (2968) and the Y chromosome has the fewest (231)." },
+  { unit:"Unit 7", cat:"Statement Based", q:"<b>Statement I:</b> Homologous organs are the result of divergent evolution.<br><b>Statement II:</b> Analogous organs are the result of convergent evolution.", opts:["Both Statement I and II are correct","Both Statement I and II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"], ans:0, exp:"Homology indicates common ancestry (divergent); analogy indicates similar function (convergent)." },
+  { unit:"Unit 7", cat:"Statement Based", q:"<b>Statement I:</b> Hugo de Vries proposed that mutations are random and directionless.<br><b>Statement II:</b> Darwinian variations are small and directional.", opts:["Both Statement I and II are correct","Both Statement I and II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"], ans:0, exp:"Both statements accurately contrast mutation theory with Darwinism." },
+  { unit:"Unit 8", cat:"Statement Based", q:"<b>Statement I:</b> <i>Salmonella typhi</i> generally enters the small intestine through contaminated food and water.<br><b>Statement II:</b> Typhoid fever can be confirmed by the Widal test.", opts:["Both Statement I and II are correct","Both Statement I and II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"], ans:0, exp:"Both statements about typhoid fever are true." },
+  { unit:"Unit 8", cat:"Statement Based", q:"<b>Statement I:</b> B-lymphocytes mediate cell-mediated immunity (CMI).<br><b>Statement II:</b> T-lymphocytes produce an army of antibodies into the blood.", opts:["Both Statement I and II are correct","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct","Both Statement I and II are incorrect"], ans:3, exp:"B-lymphocytes mediate humoral (antibody-mediated) immunity, while T-lymphocytes mediate CMI." },
+  { unit:"Unit 8", cat:"Statement Based", q:"<b>Statement I:</b> Colostrum contains abundant IgA antibodies.<br><b>Statement II:</b> This is an example of natural active immunity.", opts:["Both Statement I and II are correct","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct","Both Statement I and II are incorrect"], ans:1, exp:"IgA transferred via colostrum is natural PASSIVE immunity." },
+  { unit:"Unit 8", cat:"Statement Based", q:"<b>Statement I:</b> Benign tumors normally remain confined to their original location.<br><b>Statement II:</b> Malignant tumors show the property of metastasis.", opts:["Both Statement I and II are correct","Both Statement I and II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"], ans:0, exp:"Metastasis is the most feared property of malignant tumors." },
+  { unit:"Unit 8", cat:"Statement Based", q:"<b>Statement I:</b> Opioids bind to specific opioid receptors in the CNS and gastrointestinal tract.<br><b>Statement II:</b> Heroin (smack) is obtained by acetylation of morphine.", opts:["Both Statement I and II are correct","Both Statement I and II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"], ans:0, exp:"Heroin (diacetylmorphine) is chemically synthesized by acetylation of morphine." },
+
+  // --- 20 ASSERTION & REASONING (Unit 6, 7, 8) ---
+  { unit:"Unit 6", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Apomixis mimics sexual reproduction but produces seeds without fertilisation.<br><b>Reason (R):</b> Apomictic seeds help farmers avoid buying hybrid seeds every year.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:1, exp:"Both statements are true, though R describes the agricultural advantage rather than the biological mechanism." },
+  { unit:"Unit 6", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Tapetum cells possess dense cytoplasm and generally have more than one nucleus.<br><b>Reason (R):</b> Tapetum nourishes the developing pollen grains.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"To actively synthesize nutrients for pollen, tapetal cells are metabolically very active and multinucleate." },
+  { unit:"Unit 6", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> The human testis is situated outside the abdominal cavity within the scrotum.<br><b>Reason (R):</b> Scrotum helps maintain the low temperature (2–2.5&#176;C lower) necessary for spermatogenesis.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Normal body temperature inhibits spermatogenesis; the scrotum keeps testes cooler." },
+  { unit:"Unit 6", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Parturition is induced by a complex neuroendocrine mechanism.<br><b>Reason (R):</b> Signals originate from the fully developed foetus and placenta causing mild uterine contractions (foetal ejection reflex).", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Foetal ejection reflex triggers oxytocin release from the maternal pituitary." },
+  { unit:"Unit 6", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Amniocentesis is legally banned in India for sex determination.<br><b>Reason (R):</b> It was being misused to detect the sex of the unborn child leading to female foeticide.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Statutory ban prevents female foeticide while still allowing detection of genetic disorders." },
+  { unit:"Unit 6", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Lactational amenorrhea is effective only up to a maximum period of six months following parturition.<br><b>Reason (R):</b> High prolactin levels during intense lactation suppress gonadotropin release and ovulation.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Intense breastfeeding keeps ovulation suppressed for about 6 months." },
+  { unit:"Unit 6", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> In <i>Vallisneria</i>, pollination occurs by water.<br><b>Reason (R):</b> Water hyacinth and water lily are also pollinated exclusively by water.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:2, exp:"Water hyacinth and water lily emerge above water and are pollinated by insects or wind." },
+  { unit:"Unit 7", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Mendel's law of independent assortment holds good for genes located far apart or on different chromosomes.<br><b>Reason (R):</b> Closely linked genes on the same chromosome tend to be inherited together.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Tight linkage prevents independent assortment." },
+  { unit:"Unit 7", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Haemophilia is rarely seen in human females.<br><b>Reason (R):</b> For a female to be haemophilic, the mother has to be at least a carrier and the father must be haemophilic.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Haemophilia is an X-linked recessive disorder requiring two defective X chromosomes in females." },
+  { unit:"Unit 7", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Turner's syndrome females are sterile with rudimentary ovaries.<br><b>Reason (R):</b> They have a karyotype of 45, XO (absence of one X chromosome).", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Monosomy of the X chromosome (44 + XO) causes Turner's syndrome." },
+  { unit:"Unit 7", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> DNA is a better genetic material than RNA for storage of genetic information.<br><b>Reason (R):</b> The 2'-OH group in RNA makes it labile and easily degradable, and thymine in DNA gives additional stability.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"DNA is chemically less reactive and structurally more stable than RNA." },
+  { unit:"Unit 7", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Replication of DNA is semiconservative.<br><b>Reason (R):</b> Meselson and Stahl used <sup>15</sup>N isotope in <i>E. coli</i> to prove it experimentally.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:1, exp:"Both are true; R is the experimental proof rather than the structural reason." },
+  { unit:"Unit 7", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Splicing of hnRNA is required in eukaryotes.<br><b>Reason (R):</b> Eukaryotic primary transcripts contain both exons (coding) and introns (non-coding).", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Introns must be removed and exons joined to form mature mRNA." },
+  { unit:"Unit 7", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Excess use of herbicides and pesticides has resulted in selection of resistant varieties.<br><b>Reason (R):</b> This is an example of evolution by anthropogenic action.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Human activity directly drives selection of resistant strains." },
+  { unit:"Unit 7", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Adaptive radiation is observed in Darwin's finches on the Galapagos Islands.<br><b>Reason (R):</b> Many different varieties evolved from an original seed-eating ancestor in the same geographical area.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Divergence from a single ancestral stock into diverse niches is adaptive radiation." },
+  { unit:"Unit 8", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Haemozoin is responsible for the chill and high fever recurring every 3–4 days in malaria.<br><b>Reason (R):</b> It is released when RBCs rupture due to <i>Plasmodium</i> multiplication.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Haemozoin is the toxic pigment released upon RBC lysis." },
+  { unit:"Unit 8", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> HIV-infected persons suffer from frequent opportunistic infections.<br><b>Reason (R):</b> HIV progressively destroys helper T-lymphocytes (T<sub>H</sub>).", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Loss of helper T-cells collapses the immune system." },
+  { unit:"Unit 8", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Alpha-interferons are used in the treatment of cancer.<br><b>Reason (R):</b> They act as biological response modifiers that activate the immune system to destroy tumors.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Tumor cells often evade immune detection; alpha-interferon activates immune clearance." },
+  { unit:"Unit 8", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Tobacco smoking increases CO content in the blood.<br><b>Reason (R):</b> Carbon monoxide reduces the concentration of haembound oxygen, causing oxygen deficiency.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"CO has ~200x higher affinity for haemoglobin than O<sub>2</sub>." },
+  { unit:"Unit 8", cat:"Assertion-Reason", q:"<b>Assertion (A):</b> Ringworm infections thrive in skin folds such as the groin or between toes.<br><b>Reason (R):</b> Heat and moisture help fungi (<i>Microsporum, Trichophyton, Epidermophyton</i>) to grow.", opts:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"], ans:0, exp:"Warm, moist environments promote dermatophyte growth." },
+
+  // --- 20 CASE STUDY BASED ---
+  { unit:"Unit 6", cat:"Case Study", q:"<b>Case:</b> A couple is unable to conceive because the female cannot produce a viable ovum, though she can provide a suitable environment for fertilisation and further development. Which ART procedure is most suitable?", opts:["GIFT","ZIFT","Vasectomy","Tubectomy"], ans:0, exp:"GIFT (Gamete Intra Fallopian Transfer) transfers an ovum from a donor into the fallopian tube of such a female." },
+  { unit:"Unit 6", cat:"Case Study", q:"<b>Case:</b> In an IVF lab, an embryo has reached the 16-blastomere stage. Where should it be transferred for successful implantation?", opts:["Uterus (IUT)","Fallopian tube (ZIFT)","Cervix","Vagina"], ans:0, exp:"Embryos with more than 8 blastomeres are transferred into the uterus (IUT)." },
+  { unit:"Unit 6", cat:"Case Study", q:"<b>Case:</b> A farmer sows hybrid rice seeds saved from last year's harvest and notices wide segregation of characters and loss of yield. How could this problem be permanently solved?", opts:["Converting hybrids into apomicts","Applying extra urea","Cross-pollinating with weeds","Using parthenocarpy"], ans:0, exp:"Apomixis prevents segregation of characters in hybrid progeny." },
+  { unit:"Unit 6", cat:"Case Study", q:"<b>Case:</b> A pregnant woman shows high levels of hCG and hPL in her blood. Which organ is primarily producing these hormones?", opts:["Placenta","Posterior pituitary","Adrenal cortex","Thyroid"], ans:0, exp:"hCG, hPL, and relaxin are produced in women only during pregnancy by the placenta/ovary." },
+  { unit:"Unit 6", cat:"Case Study", q:"<b>Case:</b> A patient visits a clinic with pain during urination, genital itching, and fluid discharge. Early diagnosis prevents PID and infertility. Which category of disease is this?", opts:["STI / STD","Autoimmune disorder","Mendelian disorder","Nutritional deficiency"], ans:0, exp:"These are classic early symptoms of sexually transmitted infections (STIs)." },
+  { unit:"Unit 6", cat:"Case Study", q:"<b>Case:</b> In an experiment, pollen grains of <i>Hibiscus</i> are placed on the stigma of a rose flower. No pollen tube forms. What mechanism regulates this rejection?", opts:["Pollen-pistil interaction","Double fertilisation","Apomixis","Polyembryony"], ans:0, exp:"Chemical dialogue during pollen-pistil interaction recognizes and rejects incompatible pollen." },
+  { unit:"Unit 6", cat:"Case Study", q:"<b>Case:</b> A woman's menstrual cycle is strictly 30 days long. Around which day is ovulation most likely to occur?", opts:["Day 16","Day 5","Day 28","Day 2"], ans:0, exp:"The luteal phase is relatively constant (~14 days); 30 - 14 = Day 16." },
+  { unit:"Unit 7", cat:"Case Study", q:"<b>Case:</b> A blood group O child is born to a mother with blood group A and a father with blood group B. What must be the genotypes of the parents?", opts:["I<sup>A</sup>i and I<sup>B</sup>i","I<sup>A</sup>I<sup>A</sup> and I<sup>B</sup>I<sup>B</sup>","I<sup>A</sup>I<sup>B</sup> and ii","I<sup>A</sup>i and I<sup>B</sup>I<sup>B</sup>"], ans:0, exp:"Both parents must carry the recessive 'i' allele to produce an 'ii' (O) child." },
+  { unit:"Unit 7", cat:"Case Study", q:"<b>Case:</b> A tall pea plant with violet flowers (unknown genotype) is crossed with a dwarf plant with white flowers (ttww). Half the offspring are tall violet and half are dwarf violet. What is the genotype of the unknown plant?", opts:["TtWW","TTWW","TtWw","TTWw"], ans:0, exp:"1:1 ratio for height indicates Tt; all violet indicates WW." },
+  { unit:"Unit 7", cat:"Case Study", q:"<b>Case:</b> A newborn male has a round face, furrowed tongue, partially open mouth, and broad palm with a single palmar crease. Karyotyping reveals 47 chromosomes. What is the condition?", opts:["Down's syndrome","Klinefelter's syndrome","Turner's syndrome","Thalassemia"], ans:0, exp:"Trisomy 21 (47, XY +21) causes Down's syndrome." },
+  { unit:"Unit 7", cat:"Case Study", q:"<b>Case:</b> A tall man shows gynecomastia (breast development) and sterile testes. Karyotype shows 47, XXY. This disorder is:", opts:["Klinefelter's syndrome","Down's syndrome","Edward's syndrome","Haemophilia"], ans:0, exp:"47, XXY is Klinefelter's syndrome." },
+  { unit:"Unit 7", cat:"Case Study", q:"<b>Case:</b> In a forensic crime scene, DNA fingerprinting is performed using VNTR probes. Why are VNTRs ideal for individual identification?", opts:["High degree of polymorphism and inheritability","Identical in all humans","Only present in RBCs","Degraded quickly in sunlight"], ans:0, exp:"Variable Number of Tandem Repeats (VNTR) are highly polymorphic minisatellites." },
+  { unit:"Unit 7", cat:"Case Study", q:"<b>Case:</b> <i>E. coli</i> is placed in a medium containing glucose and lactose. The lac operon remains mostly switched off until glucose is depleted. Which molecule actually acts as the inducer when lactose is used?", opts:["Lactose / Allolactose","Glucose","Galactose","RNA Polymerase"], ans:0, exp:"Lactose (allolactose) binds to the repressor protein and inactivates it." },
+  { unit:"Unit 7", cat:"Case Study", q:"<b>Case:</b> During industrial melanism in England (1920), dark-winged moths (<i>Biston betularia</i>) became more abundant than white-winged moths in polluted areas because:", opts:["Dark moths were better camouflaged on soot-covered trees","Pollution mutated white moths into black moths","White moths migrated to America","Predators stopped eating moths"], ans:0, exp:"Natural selection favoured camouflaged melanic moths against soot-darkened lichen-free bark." },
+  { unit:"Unit 7", cat:"Case Study", q:"<b>Case:</b> A fossil hominid had a brain capacity of 1400 cc, used hides to protect the body, and buried its dead. Which human ancestor is this?", opts:["Neanderthal man","<i>Australopithecus</i>","<i>Homo habilis</i>","<i>Homo erectus</i>"], ans:0, exp:"Neanderthal man (1400 cc) lived in east/central Asia and buried their dead." },
+  { unit:"Unit 8", cat:"Case Study", q:"<b>Case:</b> A traveler returns from a tropical region with high fever, chills, and swollen lower limbs (elephantiasis). The pathogen is transmitted by:", opts:["Female <i>Culex</i> mosquito","Female <i>Anopheles</i> mosquito","<i>Aedes</i> mosquito","Housefly"], ans:0, exp:"Filariasis (<i>Wuchereria bancrofti</i>) is spread by female <i>Culex</i> mosquitoes." },
+  { unit:"Unit 8", cat:"Case Study", q:"<b>Case:</b> A patient suffers from severe watery diarrhea, abdominal cramps, and stools with excess mucus and blood clots. Stool test shows trophozoites. The diagnosis is:", opts:["Amoebiasis (<i>Entamoeba histolytica</i>)","Typhoid","Pneumonia","Ascariasis"], ans:0, exp:"Amoebic dysentery is caused by the protozoan <i>Entamoeba histolytica</i>." },
+  { unit:"Unit 8", cat:"Case Study", q:"<b>Case:</b> A child is bitten by a stray dog and needs immediate protection against rabies. What should the doctor administer?", opts:["Preformed antibodies (Passive immunisation)","Oral Polio Vaccine","Antibiotics only","Antihistamines"], ans:0, exp:"Immediate neutralisation of venom/virus requires preformed antibodies (passive immunisation)." },
+  { unit:"Unit 8", cat:"Case Study", q:"<b>Case:</b> A person experiences sneezing, watery eyes, running nose, and difficulty breathing every spring during pollen season. Which antibody and chemicals are primarily elevated?", opts:["IgE, Histamine and Serotonin","IgG and Insulin","IgM and Adrenaline","IgA and Thyroxine"], ans:0, exp:"Allergic reactions involve IgE antibodies triggering mast cells to release histamine and serotonin." },
+  { unit:"Unit 8", cat:"Case Study", q:"<b>Case:</b> A teenager abuses a white crystalline alkaloid obtained from <i>Erythroxylum coca</i>, causing euphoria and hallucinations. The drug is:", opts:["Cocaine","Cannabinoid","Morphine","Barbiturate"], ans:0, exp:"Cocaine interferes with dopamine transport and is obtained from the coca plant." },
+
+  // --- 20 CRITICAL THINKING BASED ---
+  { unit:"Unit 6", cat:"Critical Thinking", q:"How many meiotic divisions are required to produce 100 functional pollen grains in an angiosperm?", opts:["25","50","100","125"], ans:0, exp:"1 meiotic division of a microspore mother cell produces 4 pollen grains; 100 / 4 = 25." },
+  { unit:"Unit 6", cat:"Critical Thinking", q:"How many meiotic divisions are required to form 100 viable angiosperm seeds (assuming no apomixis)?", opts:["125","100","25","200"], ans:0, exp:"100 pollen (25 meiosis) + 100 eggs (100 meiosis) = 125 meiotic divisions." },
+  { unit:"Unit 6", cat:"Critical Thinking", q:"If a diploid plant (2n = 24) is crossed as female with a tetraploid male (4n = 48), what will be the ploidy of the endosperm?", opts:["4n = 48","3n = 36","5n = 60","2n = 24"], ans:0, exp:"Endosperm = 2 polar nuclei (2 x n = 24) + 1 male gamete (2n = 24) = 4n = 48." },
+  { unit:"Unit 6", cat:"Critical Thinking", q:"Which of the following is NOT an outbreeding device in flowering plants?", opts:["Cleistogamy","Dichogamy","Herkogamy","Self-incompatibility"], ans:0, exp:"Cleistogamy promotes strict self-pollination (inbreeding), not outbreeding." },
+  { unit:"Unit 6", cat:"Critical Thinking", q:"How many secondary spermatocytes are needed to produce 400 spermatozoa?", opts:["200","100","400","800"], ans:0, exp:"Each secondary spermatocyte undergoes meiosis II to form 2 spermatids/sperms; 400 / 2 = 200." },
+  { unit:"Unit 6", cat:"Critical Thinking", q:"The first movements of the foetus and appearance of hair on the head are usually observed during which month of pregnancy?", opts:["5<sup>th</sup> month","2<sup>nd</sup> month","3<sup>rd</sup> month","8<sup>th</sup> month"], ans:0, exp:"By the end of the fifth month of pregnancy." },
+  { unit:"Unit 6", cat:"Critical Thinking", q:"Which surgical contraceptive method blocks gamete transport in males?", opts:["Vasectomy","Tubectomy","Saheli","MTP"], ans:0, exp:"In vasectomy, a small part of the vas deferens is removed or tied up." },
+  { unit:"Unit 7", cat:"Critical Thinking", q:"In a dihybrid cross (RrYy x RrYy), what fraction of offspring will be homozygous for BOTH traits (RRYY, RRyy, rrYY, rryy)?", opts:["4/16 (1/4)","9/16","1/16","2/16"], ans:0, exp:"There are 4 doubly homozygous combinations out of 16 (1/4)." },
+  { unit:"Unit 7", cat:"Critical Thinking", q:"If the frequency of the recessive allele (q) in a Hardy-Weinberg population is 0.4, what is the frequency of heterozygous carriers (2pq)?", opts:["0.48","0.36","0.16","0.24"], ans:0, exp:"p = 1 - 0.4 = 0.6. Heterozygotes = 2pq = 2 x 0.6 x 0.4 = 0.48." },
+  { unit:"Unit 7", cat:"Critical Thinking", q:"In a dsDNA molecule, if Adenine is 22%, what is the percentage of Cytosine according to Chargaff's rule?", opts:["28%","22%","56%","44%"], ans:0, exp:"A = T = 22% (44% total). G + C = 56%, so C = 28%." },
+  { unit:"Unit 7", cat:"Critical Thinking", q:"A template DNA strand has the sequence: 3'-ATGCATGC-5'. What is the sequence of the transcribed mRNA?", opts:["5'-UACGUACG-3'","5'-TACGTACG-3'","3'-UACGUACG-5'","5'-AUGCAUGC-3'"], ans:0, exp:"RNA polymerase reads 3'->5' template and synthesizes 5'->3' complementary mRNA using U instead of T." },
+  { unit:"Unit 7", cat:"Critical Thinking", q:"If a human DNA double helix has 3.3 x 10<sup>9</sup> bp and the distance between consecutive bp is 0.34 nm, its approximate length is:", opts:["1.1 m (haploid) / 2.2 m (diploid)","0.22 m","10 m","0.05 m"], ans:0, exp:"6.6 x 10<sup>9</sup> bp x 0.34 x 10<sup>-9</sup> m = ~2.2 metres in a diploid cell." },
+  { unit:"Unit 7", cat:"Critical Thinking", q:"In honey bees, males (drones) develop by parthenogenesis and have 16 chromosomes. How many chromosomes do worker females have?", opts:["32","16","8","48"], ans:0, exp:"Honey bees follow haplodiploidy: males are haploid (n=16), females are diploid (2n=32)." },
+  { unit:"Unit 7", cat:"Critical Thinking", q:"If a colour-blind woman (X<sup>c</sup>X<sup>c</sup>) marries a normal man (XY), what percentage of their sons will be colour-blind?", opts:["100%","50%","25%","0%"], ans:0, exp:"Sons inherit their sole X chromosome from the mother, so 100% of sons will be colour-blind." },
+  { unit:"Unit 7", cat:"Critical Thinking", q:"Which factor does NOT affect Hardy-Weinberg equilibrium?", opts:["Random mating","Gene migration","Genetic drift","Natural selection"], ans:0, exp:"Random mating maintains Hardy-Weinberg equilibrium; the other factors disturb it." },
+  { unit:"Unit 8", cat:"Critical Thinking", q:"Which vector transmits both Dengue and Chikungunya viruses?", opts:["<i>Aedes</i> mosquito","<i>Anopheles</i> mosquito","<i>Culex</i> mosquito","Tsetse fly"], ans:0, exp:"Both dengue and chikungunya are transmitted by <i>Aedes aegypti</i>." },
+  { unit:"Unit 8", cat:"Critical Thinking", q:"Pneumonia infects which part of the human respiratory system?", opts:["Alveoli of lungs","Only nasal passage","Trachea cartilage","Diaphragm"], ans:0, exp:"<i>Streptococcus pneumoniae</i> causes alveoli to fill with fluid." },
+  { unit:"Unit 8", cat:"Critical Thinking", q:"Which diagnostic test is widely used to detect HIV/AIDS infection?", opts:["ELISA","Widal test","Biopsy","Amniocentesis"], ans:0, exp:"ELISA (Enzyme Linked Immuno-Sorbent Assay) is the standard screening test for HIV." },
+  { unit:"Unit 8", cat:"Critical Thinking", q:"The major difference between normal cells and cancer cells is that cancer cells have lost the property of:", opts:["Contact inhibition","Metabolism","DNA replication","Mitosis"], ans:0, exp:"Loss of contact inhibition leads to uncontrolled proliferation and tumor formation." },
+  { unit:"Unit 8", cat:"Critical Thinking", q:"Cirrhosis of the liver is most commonly associated with chronic abuse of:", opts:["Alcohol","Antibiotics","Vitamin C","Herbal tea"], ans:0, exp:"Chronic alcohol intake damages liver parenchyma, causing cirrhosis." },
+
+  // --- 10 DIAGRAM BASED (Inline SVG) ---
+  { unit:"Unit 6", cat:"Diagram Based", svg:"ovule", q:"Identify the labelled parts <b>A, B, C,</b> and <b>D</b> in the given anatropous ovule diagram:", opts:["A-Funicle, B-Chalaza, C-Polar nuclei, D-Micropyle","A-Micropyle, B-Funicle, C-Egg, D-Chalaza","A-Chalaza, B-Micropyle, C-Synergids, D-Funicle","A-Raphe, B-Nucellus, C-Antipodals, D-Hilum"], ans:0, exp:"Funicle (stalk) attaches ovule to placenta; chalaza is the basal end; polar nuclei lie in the central cell; micropyle is the opening." },
+  { unit:"Unit 6", cat:"Diagram Based", svg:"embryo", q:"In the given diagram of a typical dicot embryo, what does label <b>A</b> represent?", opts:["Cotyledons","Root cap","Coleoptile","Endosperm"], ans:0, exp:"A represents the two leaf-like cotyledons that store food reserves." },
+  { unit:"Unit 6", cat:"Diagram Based", svg:"sperm", q:"In the diagram of a human sperm, label <b>C</b> (middle piece) is packed with which organelle to provide energy for swimming?", opts:["Mitochondria","Ribosomes","Golgi bodies","Lysosomes"], ans:0, exp:"The middle piece possesses numerous spirally arranged mitochondria producing energy for tail movement." },
+  { unit:"Unit 6", cat:"Diagram Based", svg:"menstrual", q:"In the menstrual cycle hormone graph, the sharp peak marked <b>X</b> on Day 14 (LH surge) directly induces:", opts:["Rupture of Graafian follicle & Ovulation","Menstruation","Degeneration of placenta","Spermatogenesis"], ans:0, exp:"The mid-cycle LH surge triggers rupture of the Graafian follicle and release of the ovum (ovulation)." },
+  { unit:"Unit 7", cat:"Diagram Based", svg:"repfork", q:"In the DNA replication fork diagram, why is strand <b>B</b> synthesized discontinuously as Okazaki fragments?", opts:["DNA polymerase only polymerises in the 5' &#8594; 3' direction","Helicase blocks the leading strand","RNA is absent on strand A","Lagging strand lacks adenine"], ans:0, exp:"Because DNA polymerase adds nucleotides only in the 5' -> 3' direction, the 5' -> 3' template is copied discontinuously." },
+  { unit:"Unit 7", cat:"Diagram Based", svg:"lacoperon", q:"In the Lac Operon diagram shown, which structural gene codes for the enzyme <b>&#946;-galactosidase</b>?", opts:["z gene","y gene","a gene","i gene"], ans:0, exp:"z codes for &#946;-galactosidase, y for permease, a for transacetylase, and i for the repressor." },
+  { unit:"Unit 7", cat:"Diagram Based", svg:"miller", q:"In the classic Miller-Urey apparatus shown, what organic molecules were detected in the trapped water after a week?", opts:["Amino acids","Starch grains","DNA helices","Chlorophyll"], ans:0, exp:"Miller observed the formation of amino acids like glycine, alanine, and aspartic acid." },
+  { unit:"Unit 8", cat:"Diagram Based", svg:"antibody", q:"The given Y-shaped antibody (H<sub>2</sub>L<sub>2</sub>) molecule has its two heavy and two light chains held together by:", opts:["Disulphide bonds (S–S)","Ionic bonds","Peptide bonds","Hydrogen bonds only"], ans:0, exp:"Inter-chain disulphide bonds hold the two heavy (H) and two light (L) chains together." },
+  { unit:"Unit 8", cat:"Diagram Based", svg:"hiv", q:"In the HIV replication diagram inside a host cell, which enzyme converts viral RNA into viral DNA?", opts:["Reverse transcriptase","DNA ligase","Helicase","Pepsin"], ans:0, exp:"HIV is a retrovirus that uses reverse transcriptase to make DNA from its RNA genome." },
+  { unit:"Unit 7", cat:"Diagram Based", svg:"natselect", q:"The graph illustrates a population where individuals with the mean character value are favoured over both extremes. This is:", opts:["Stabilising selection","Directional selection","Disruptive selection","Genetic drift"], ans:0, exp:"When the peak gets higher and narrower around the mean, it is stabilising natural selection." }
+];
+
+// ==================== STATE ====================
+let currentCaptcha = "";
+let candidateName = "";
+let examQuestions = []; // Shuffled copy
+let userResponses = []; // null or 0..3
+let qStatus = []; // 0:not-visited, 1:not-answered, 2:answered, 3:review, 4:review-answered
+let currentIdx = 0;
+let timerSec = 3600;
+let timerInterval = null;
+let tabWarnings = 0;
+let examActive = false;
+let startTimeMs = 0;
+let finalStats = null;
+
+// ==================== INIT & CAPTCHA ====================
+window.onload = function () {
+  generateCaptcha();
+  setupAntiCheatListeners();
+};
+
+function generateCaptcha() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  currentCaptcha = code;
+
+  const c = document.getElementById("captchaCanvas");
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.fillStyle = "#f1f5f9";
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  // Noise lines
+  for (let i = 0; i < 6; i++) {
+    ctx.strokeStyle = `rgba(100,116,139,${0.3 + Math.random()*0.4})`;
+    ctx.beginPath();
+    ctx.moveTo(Math.random() * c.width, Math.random() * c.height);
+    ctx.lineTo(Math.random() * c.width, Math.random() * c.height);
+    ctx.stroke();
+  }
+  // Characters
+  ctx.font = "bold 24px monospace";
+  for (let i = 0; i < code.length; i++) {
+    ctx.save();
+    ctx.translate(18 + i * 24, 31 + (Math.random() * 6 - 3));
+    ctx.rotate((Math.random() - 0.5) * 0.35);
+    ctx.fillStyle = i % 2 === 0 ? "#1e3a8a" : "#7c2d12";
+    ctx.fillText(code[i], 0, 0);
+    ctx.restore();
+  }
+}
+
+function getTodayDDMMYYYY() {
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yyyy = String(d.getFullYear());
+  return { full: dd + mm + yyyy, short: dd + mm + yyyy.slice(1) };
+}
+
+// ==================== SECURITY & ANTI-CHEATING ====================
+function setupAntiCheatListeners() {
+  document.addEventListener("copy", e => { if (examActive) e.preventDefault(); });
+  document.addEventListener("cut", e => { if (examActive) e.preventDefault(); });
+  document.addEventListener("paste", e => { if (examActive) e.preventDefault(); });
+  document.addEventListener("keydown", e => {
+    if (!examActive) return;
+    if (
+      e.key === "F12" || e.key === "PrintScreen" ||
+      (e.ctrlKey && ["c","C","u","U","s","S","p","P","x","X","a","A"].includes(e.key)) ||
+      (e.ctrlKey && e.shiftKey && ["i","I","j","J","c","C"].includes(e.key))
+    ) {
+      e.preventDefault();
+      showToast("Blocked Action", "Shortcuts, copy, print, and DevTools are disabled during the exam.");
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (examActive && document.hidden) triggerWarning("Tab switching detected! Stay on the exam screen.");
+  });
+  window.addEventListener("blur", () => {
+    if (examActive) {
+      document.getElementById("appRoot").classList.add("blur-lock");
+    }
+  });
+  window.addEventListener("focus", () => {
+    document.getElementById("appRoot").classList.remove("blur-lock");
+  });
+  document.addEventListener("fullscreenchange", () => {
+    if (examActive && !document.fullscreenElement) {
+      triggerWarning("You exited Fullscreen mode! Please re-enter Fullscreen to continue.");
+    }
+  });
+}
+
+function triggerWarning(msg) {
+  tabWarnings++;
+  document.getElementById("warnBadge").textContent = "Warns: " + tabWarnings;
+  document.getElementById("secOverlayMsg").textContent = msg;
+  document.getElementById("secWarnCount").textContent = `Warnings: ${tabWarnings} / 5`;
+  document.getElementById("securityOverlay").classList.remove("hidden");
+  if (tabWarnings >= 5) {
+    document.getElementById("securityOverlay").classList.add("hidden");
+    finishExam(true);
+  }
+}
+
+function requestFS() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+}
+
+function resumeFullscreen() {
+  document.getElementById("securityOverlay").classList.add("hidden");
+  document.getElementById("appRoot").classList.remove("blur-lock");
+  requestFS();
+}
+
+function buildWatermark() {
+  const wm = document.getElementById("watermark");
+  const dateStr = new Date().toLocaleDateString("en-IN");
+  const label = `${candidateName} • ${dateStr} • Soumendra Sir's Biology Classes-8910587106`;
+  let html = "";
+  for (let i = 0; i < 24; i++) html += `<span class="watermark-text">${label}</span>`;
+  wm.innerHTML = html;
+  wm.classList.remove("hidden");
+}
+
+// ==================== CUSTOM MODAL ====================
+function showToast(title, msg, buttons) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalMsg").textContent = msg;
+  const act = document.getElementById("modalActions");
+  act.innerHTML = "";
+  if (!buttons) {
+    const b = document.createElement("button");
+    b.textContent = "OK";
+    b.className = "px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-bold";
+    b.onclick = () => document.getElementById("modalBox").classList.add("hidden");
+    act.appendChild(b);
+  } else {
+    buttons.forEach(btn => {
+      const b = document.createElement("button");
+      b.textContent = btn.text;
+      b.className = btn.cls;
+      b.onclick = () => { document.getElementById("modalBox").classList.add("hidden"); if (btn.cb) btn.cb(); };
+      act.appendChild(b);
+    });
+  }
+  document.getElementById("modalBox").classList.remove("hidden");
+}
+
+// ==================== START EXAM ====================
+function startExam() {
+  const nameVal = document.getElementById("candName").value.trim();
+  const passVal = document.getElementById("examPass").value.trim();
+  const capVal = document.getElementById("captchaInput").value.trim();
+  const errEl = document.getElementById("startError");
+  const validDates = getTodayDDMMYYYY();
+
+  if (!nameVal) { errEl.textContent = "Please enter your full name."; return; }
+  if (passVal !== validDates.full && passVal !== validDates.short) {
+    errEl.textContent = `Invalid Exam Password! Use today's date in DDMMYYYY format (e.g., ${validDates.full}).`;
+    return;
+  }
+  if (capVal !== currentCaptcha) {
+    errEl.textContent = "Incorrect CAPTCHA. Please try again.";
+    generateCaptcha();
+    document.getElementById("captchaInput").value = "";
+    return;
+  }
+
+  errEl.textContent = "";
+  candidateName = nameVal;
+  document.getElementById("hdrCandName").textContent = candidateName;
+
+  // Fisher-Yates Shuffle
+  examQuestions = QUESTIONS_BANK.map(q => ({ ...q }));
+  for (let i = examQuestions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [examQuestions[i], examQuestions[j]] = [examQuestions[j], examQuestions[i]];
+  }
+
+  userResponses = new Array(examQuestions.length).fill(null);
+  qStatus = new Array(examQuestions.length).fill(0);
+  currentIdx = 0;
+  timerSec = 3600;
+  tabWarnings = 0;
+  examActive = true;
+  startTimeMs = Date.now();
+
+  buildWatermark();
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  requestFS();
+  renderQuestion();
+  renderPalette();
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timerSec--;
+    const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+    const s = String(timerSec % 60).padStart(2, "0");
+    document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    if (timerSec <= 300) document.getElementById("timerDisplay").classList.add("text-red-400");
+    if (timerSec <= 0) { clearInterval(timerInterval); finishExam(true); }
+  }, 1000);
+}
+
+// ==================== RENDER CBT QUESTION & PALETTE ====================
+function renderQuestion() {
+  const q = examQuestions[currentIdx];
+  if (qStatus[currentIdx] === 0) qStatus[currentIdx] = 1; // visited -> not answered
+
+  document.getElementById("qNumberBadge").textContent = `Question ${currentIdx + 1} of ${examQuestions.length}`;
+  document.getElementById("qCatBadge").textContent = q.cat;
+  document.getElementById("qUnitBadge").textContent = q.unit;
+  document.getElementById("qText").innerHTML = q.q;
+
+  const diag = document.getElementById("qDiagram");
+  if (q.svg && SVGs[q.svg]) {
+    diag.innerHTML = SVGs[q.svg];
+    diag.classList.remove("hidden");
+  } else {
+    diag.innerHTML = "";
+    diag.classList.add("hidden");
+  }
+
+  const oc = document.getElementById("optionsContainer");
+  oc.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  q.opts.forEach((opt, i) => {
+    const selected = userResponses[currentIdx] === i;
+    const div = document.createElement("div");
+    div.className = `option-card rounded-xl p-3.5 flex items-center gap-3 cursor-pointer ${selected ? "selected" : "bg-white"}`;
+    div.innerHTML = `
+      <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${selected ? "bg-blue-600 text-white" : "bg-slate-200 text-slate-700"}">${letters[i]}</span>
+      <span class="text-sm sm:text-base font-medium text-slate-800">${opt}</span>`;
+    div.onclick = () => selectOption(i);
+    oc.appendChild(div);
+  });
+  renderPalette();
+}
+
+function selectOption(idx) {
+  userResponses[currentIdx] = idx;
+  if (qStatus[currentIdx] === 3 || qStatus[currentIdx] === 4) qStatus[currentIdx] = 4;
+  else qStatus[currentIdx] = 2;
+  renderQuestion();
+}
+
+function clearResponse() {
+  userResponses[currentIdx] = null;
+  qStatus[currentIdx] = 1;
+  renderQuestion();
+}
+
+function saveAndNext() {
+  if (userResponses[currentIdx] !== null) qStatus[currentIdx] = 2;
+  else qStatus[currentIdx] = 1;
+  if (currentIdx < examQuestions.length - 1) currentIdx++;
+  renderQuestion();
+}
+
+function markReviewNext() {
+  qStatus[currentIdx] = userResponses[currentIdx] !== null ? 4 : 3;
+  if (currentIdx < examQuestions.length - 1) currentIdx++;
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) { currentIdx--; renderQuestion(); }
+}
+
+function jumpTo(idx) {
+  currentIdx = idx;
+  renderQuestion();
+}
+
+function renderPalette() {
+  const grid = document.getElementById("paletteGrid");
+  grid.innerHTML = "";
+  let cAns = 0, cNotAns = 0, cRev = 0, cNotVis = 0;
+
+  qStatus.forEach((st, i) => {
+    const b = document.createElement("button");
+    let cls = "st-not-visited";
+    if (st === 0) cNotVis++;
+    else if (st === 1) { cls = "st-not-answered"; cNotAns++; }
+    else if (st === 2) { cls = "st-answered"; cAns++; }
+    else if (st === 3) { cls = "st-review"; cRev++; }
+    else if (st === 4) { cls = "st-review-answered"; cAns++; cRev++; }
+
+    b.className = `palette-btn ${cls} ${i === currentIdx ? "current" : ""}`;
+    b.textContent = i + 1;
+    b.onclick = () => jumpTo(i);
+    grid.appendChild(b);
+  });
+
+  document.getElementById("cntAns").textContent = cAns;
+  document.getElementById("cntNotAns").textContent = cNotAns;
+  document.getElementById("cntRev").textContent = cRev;
+  document.getElementById("cntNotVis").textContent = cNotVis;
+}
+
+function confirmSubmit() {
+  const attempted = userResponses.filter(r => r !== null).length;
+  showToast(
+    "Submit CBT Exam?",
+    `You have attempted ${attempted} out of 90 questions. Are you sure you want to submit?`,
+    [
+      { text: "Cancel", cls: "px-4 py-2 bg-slate-200 text-slate-800 rounded-lg text-xs font-bold" },
+      { text: "Yes, Submit", cls: "px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-extrabold", cb: () => finishExam(false) }
+    ]
+  );
+}
+
+// ==================== RESULTS, CHARTS & SCORECARD ====================
+function finishExam(auto) {
+  examActive = false;
+  clearInterval(timerInterval);
+  document.getElementById("watermark").classList.add("hidden");
+  document.getElementById("appRoot").classList.remove("blur-lock");
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+
+  const elapsedSec = Math.min(3600, Math.round((Date.now() - startTimeMs) / 1000));
+  const mm = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
+  const ss = String(elapsedSec % 60).padStart(2, "0");
+
+  let correct = 0, wrong = 0, unatt = 0;
+  const unitStats = { "Unit 6": { c:0, t:0 }, "Unit 7": { c:0, t:0 }, "Unit 8": { c:0, t:0 } };
+  const catStats = {};
+
+  examQuestions.forEach((q, i) => {
+    unitStats[q.unit].t++;
+    if (!catStats[q.cat]) catStats[q.cat] = { c:0, t:0 };
+    catStats[q.cat].t++;
+
+    if (userResponses[i] === null) unatt++;
+    else if (userResponses[i] === q.ans) {
+      correct++;
+      unitStats[q.unit].c++;
+      catStats[q.cat].c++;
+    } else {
+      wrong++;
+    }
+  });
+
+  const score = correct * 4 - wrong;
+  const attempted = correct + wrong;
+  const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+  finalStats = { score, correct, wrong, unatt, acc, timeStr: `${mm}:${ss}`, unitStats, catStats };
+
+  document.getElementById("resName").textContent = candidateName;
+  document.getElementById("resScore").textContent = `${score} / 360`;
+  document.getElementById("resCorrect").textContent = correct;
+  document.getElementById("resWrong").textContent = wrong;
+  document.getElementById("resUnatt").textContent = unatt;
+  document.getElementById("resAcc").textContent = `${acc}%`;
+  document.getElementById("resTime").textContent = `${mm}:${ss}`;
+  document.getElementById("resWarns").textContent = tabWarnings;
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  drawBarChart("unitChart", Object.keys(unitStats), Object.values(unitStats).map(v => Math.round((v.c/v.t)*100)), "#2563eb");
+  drawBarChart("catChart", Object.keys(catStats).map(k => k.replace(" Based","")), Object.values(catStats).map(v => Math.round((v.c/v.t)*100)), "#7c3aed");
+  renderWeakAreas(unitStats, catStats);
+  drawScorecardCanvas();
+  filterReview("all");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function drawBarChart(canvasId, labels, values, color) {
+  const c = document.getElementById(canvasId);
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, c.width, c.height);
+  const padL = 40, padB = 38, padT = 22, w = c.width - padL - 20, h = c.height - padT - padB;
+  const barW = Math.min(54, (w / labels.length) * 0.6);
+  const gap = w / labels.length;
+
+  ctx.strokeStyle = "#cbd5e1";
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + h); ctx.lineTo(padL + w, padT + h); ctx.stroke();
+
+  ctx.font = "bold 11px Inter, sans-serif";
+  labels.forEach((lbl, i) => {
+    const val = values[i];
+    const bh = (val / 100) * h;
+    const x = padL + i * gap + (gap - barW) / 2;
+    const y = padT + h - bh;
+
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, barW, bh);
+    ctx.fillStyle = "#0f172a";
+    ctx.textAlign = "center";
+    ctx.fillText(val + "%", x + barW/2, y - 6);
+    ctx.fillStyle = "#475569";
+    ctx.fillText(lbl.slice(0, 12), x + barW/2, padT + h + 18);
+  });
+}
+
+function renderWeakAreas(unitStats, catStats) {
+  const box = document.getElementById("weakAreasBox");
+  const lines = [];
+  Object.entries(unitStats).forEach(([u, s]) => {
+    const pct = Math.round((s.c / s.t) * 100);
+    if (pct < 60) lines.push(`<p>&bull; <b>${u}</b> (${pct}% accuracy) — Needs targeted NCERT revision and practice.</p>`);
+  });
+  Object.entries(catStats).forEach(([k, s]) => {
+    const pct = Math.round((s.c / s.t) * 100);
+    if (pct < 60) lines.push(`<p>&bull; <b>${k}</b> questions (${pct}%) — Practice more questions of this pattern.</p>`);
+  });
+  box.innerHTML = lines.length ? lines.join("") : `<p class="font-bold text-emerald-800">Excellent performance across all units and question categories! Keep revising NCERT to maintain accuracy.</p>`;
+}
+
+function drawScorecardCanvas() {
+  const c = document.getElementById("scorecardCanvas");
+  const ctx = c.getContext("2d");
+  const st = finalStats;
+
+  // Background
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  // Header
+  const grad = ctx.createLinearGradient(0, 0, c.width, 0);
+  grad.addColorStop(0, "#0f172a"); grad.addColorStop(1, "#1d4ed8");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, c.width, 98);
+
+  ctx.fillStyle = "#fbbf24";
+  ctx.font = "bold 12px Inter, sans-serif";
+  ctx.fillText("VERIFIED NEET CBT RESULT SCORECARD", 28, 28);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 22px Inter, sans-serif";
+  ctx.fillText("Soumendra Sir' s Biology Classes-8910587106", 28, 56);
+  ctx.font = "600 13px Inter, sans-serif";
+  ctx.fillStyle = "#bfdbfe";
+  ctx.fillText("NEET FULL BIOLOGY XII EXAM SERIES SET A", 28, 80);
+
+  // Candidate Info
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "bold 16px Inter, sans-serif";
+  ctx.fillText(`Candidate: ${candidateName}`, 28, 134);
+  ctx.font = "600 13px Inter, sans-serif";
+  ctx.fillStyle = "#475569";
+  ctx.fillText(`Date: ${new Date().toLocaleDateString("en-IN")}  |  Time Taken: ${st.timeStr}  |  Tab Warnings: ${tabWarnings}`, 28, 158);
+
+  // Big Score Box
+  ctx.fillStyle = "#eff6ff";
+  ctx.strokeStyle = "#2563eb";
+  ctx.lineWidth = 2;
+  ctx.fillRect(28, 178, 220, 120);
+  ctx.strokeRect(28, 178, 220, 120);
+  ctx.fillStyle = "#1d4ed8";
+  ctx.font = "bold 13px Inter, sans-serif";
+  ctx.fillText("TOTAL MARKS", 86, 206);
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "bold 40px Inter, sans-serif";
+  ctx.fillText(`${st.score}`, 96, 256);
+  ctx.font = "bold 16px Inter, sans-serif";
+  ctx.fillStyle = "#64748b";
+  ctx.fillText("/ 360", 162, 256);
+
+  // Stats Grid
+  const items = [
+    ["Correct (+4)", st.correct, "#16a34a"],
+    ["Incorrect (-1)", st.wrong, "#dc2626"],
+    ["Unattempted", st.unatt, "#64748b"],
+    ["Accuracy", st.acc + "%", "#2563eb"]
+  ];
+  items.forEach((it, idx) => {
+    const col = idx % 2, row = Math.floor(idx / 2);
+    const x = 272 + col * 230, y = 178 + row * 64;
+    ctx.fillStyle = "#f8fafc";
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 1;
+    ctx.fillRect(x, y, 212, 54);
+    ctx.strokeRect(x, y, 212, 54);
+    ctx.fillStyle = "#475569"; ctx.font = "bold 12px Inter, sans-serif"; ctx.fillText(it[0], x + 14, y + 22);
+    ctx.fillStyle = it[2]; ctx.font = "bold 20px Inter, sans-serif"; ctx.fillText(String(it[1]), x + 14, y + 45);
+  });
+
+  // Unit Summary
+  ctx.fillStyle = "#0f172a"; ctx.font = "bold 13px Inter, sans-serif";
+  ctx.fillText("Unit-Wise Correct:", 28, 336);
+  let ux = 28;
+  Object.entries(st.unitStats).forEach(([u, s]) => {
+    ctx.fillStyle = "#e2e8f0";
+    ctx.fillRect(ux, 348, 224, 34);
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 13px Inter, sans-serif";
+    ctx.fillText(`${u}: ${s.c} / ${s.t} Correct`, ux + 16, 370);
+    ux += 240;
+  });
+
+  // Anti-Tamper Footer & Watermark
+  ctx.fillStyle = "rgba(15,23,42,0.06)";
+  ctx.font = "bold 26px Inter, sans-serif";
+  ctx.save();
+  ctx.translate(220, 310);
+  ctx.rotate(-0.18);
+  ctx.fillText("OFFICIAL VERIFIED COPY • 8910587106", 0, 0);
+  ctx.restore();
+
+  ctx.fillStyle = "#64748b";
+  ctx.font = "italic 11px Inter, sans-serif";
+  ctx.fillText("Non-editable auto-generated scorecard • Attach and send via WhatsApp to 8910587106", 28, 418);
+}
+
+function downloadScorecard(fmt) {
+  const c = document.getElementById("scorecardCanvas");
+  const a = document.createElement("a");
+  a.download = `NEET_Scorecard_${candidateName.replace(/\s+/g,"_")}.${fmt === "jpeg" ? "jpg" : "png"}`;
+  a.href = c.toDataURL(`image/${fmt}`, 0.95);
+  a.click();
+}
+
+function filterReview(mode) {
+  const list = document.getElementById("answerKeyList");
+  const letters = ["A", "B", "C", "D"];
+  list.innerHTML = "";
+  examQuestions.forEach((q, i) => {
+    const ur = userResponses[i];
+    const isCorrect = ur === q.ans;
+    const isWrong = ur !== null && ur !== q.ans;
+    if (mode === "correct" && !isCorrect) return;
+    if (mode === "wrong" && !isWrong) return;
+
+    const badge = ur === null
+      ? `<span class="bg-slate-200 text-slate-700 text-[11px] font-bold px-2 py-0.5 rounded-full">Unattempted</span>`
+      : isCorrect
+        ? `<span class="bg-emerald-100 text-emerald-700 text-[11px] font-bold px-2 py-0.5 rounded-full">Correct (+4)</span>`
+        : `<span class="bg-red-100 text-red-700 text-[11px] font-bold px-2 py-0.5 rounded-full">Incorrect (-1)</span>`;
+
+    const card = document.createElement("div");
+    card.className = "border border-slate-200 rounded-xl p-4 bg-slate-50";
+    card.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="text-xs font-extrabold text-blue-800">Q${i+1} &bull; ${q.unit} &bull; ${q.cat}</span>
+        ${badge}
+      </div>
+      <div class="text-sm font-medium text-slate-900 mb-2">${q.q}</div>
+      <div class="text-xs sm:text-sm space-y-1">
+        <div><b class="text-slate-600">Your Answer:</b> ${ur === null ? "Not Attempted" : `${letters[ur]}. ${q.opts[ur]}`}</div>
+        <div><b class="text-emerald-700">Correct Answer:</b> ${letters[q.ans]}. ${q.opts[q.ans]}</div>
+        <div class="mt-2 bg-white border border-slate-200 rounded-lg p-2.5 text-slate-700"><b>Explanation:</b> ${q.exp}</div>
+      </div>`;
+    list.appendChild(card);
+  });
+}
+</script>
+</body>
+</html>
